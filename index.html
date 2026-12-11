@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livro de Receitas</title>
+<!-- Casca instalável: mostra o app do Apps Script em tela cheia, com ícone próprio. As receitas continuam
+     protegidas pelo login Google; esta página não guarda nenhum dado. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Receitas">
+<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191512" media="(prefers-color-scheme: dark)">
+<style>
+  html, body { margin: 0; height: 100%; background: #f6f1e9; }
+  @media (prefers-color-scheme: dark) { html, body { background: #191512; } }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #aviso { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 24px; text-align: center; font: 16px/1.5 system-ui, sans-serif; color: #7c6e62; background: inherit; }
+  #aviso img { width: 96px; height: 96px; border-radius: 22px; }
+  #aviso p { max-width: 32ch; margin: 0; }
+  #aviso a { background: #b9532c; color: #fff; text-decoration: none; padding: 13px 24px; border-radius: 999px; font-weight: 600; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Livro de Receitas" allow="screen-wake-lock; clipboard-write; web-share; fullscreen"
+  src="https://script.google.com/macros/s/AKfycbwTe6JVDENrt0zmCySoKoJa0x_69tgSaIKzDw-Cp22nBGjckZgm4u2P9xSXztbSwoZRIg/exec"></iframe>
+<div id="aviso">
+  <img src="icone-192.png" alt="">
+  <p>O livro não abriu aqui dentro. Isso acontece quando o navegador bloqueia o login do Google em outro site.</p>
+  <a href="https://script.google.com/macros/s/AKfycbwTe6JVDENrt0zmCySoKoJa0x_69tgSaIKzDw-Cp22nBGjckZgm4u2P9xSXztbSwoZRIg/exec" target="_top">Abrir o Livro de Receitas</a>
+</div>
+<script>
+  // o app manda este recado ao terminar de carregar; sem ele, mostra o botão para abrir direto
+  let carregou = false;
+  addEventListener('message', function (e) {
+    if (e.data === 'livro-receitas:ok') { carregou = true; document.getElementById('aviso').style.display = 'none'; }
+  });
+  setTimeout(function () { if (!carregou) document.getElementById('aviso').style.display = 'flex'; }, 20000);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
